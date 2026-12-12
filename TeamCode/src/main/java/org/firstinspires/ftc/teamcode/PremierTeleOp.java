@@ -86,13 +86,13 @@ public class PremierTeleOp extends LinearOpMode {
         waitForStart();
         runtime.reset();
 
+
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
 
             // Setup a variable for each drive wheel to save power level for telemetry
             double leftPower;
             double rightPower;
-            boolean rightPowerHit;
             // Choose to drive using either Tank Mode, or POV Mode
             // Comment o// Choose to drive using either Tank Mode, or POV Mode
             // Comment out the method that's not used.  The default below is POV.
@@ -101,15 +101,11 @@ public class PremierTeleOp extends LinearOpMode {
             // - This uses basic math to combine motions and is easier to drive straight.
             double drive = -gamepad1.left_stick_y;
             double turn  =  gamepad1.right_stick_x;
+            boolean hit = gamepad1.b;
+
             leftPower    = Range.clip(drive + turn, -1.0, 1.0) ;
             rightPower   = Range.clip(drive - turn, -1.0, 1.0);
 
-            // POV Mode uses left stick to go forward, and right stick to turn.
-            // - This uses basic math to combine motions and is easier to drive straight.
-            double drive = -gamepad1.left_stick_y;
-            double turn  =  gamepad1.right_stick_x;
-            leftPower    = Range.clip(drive + turn, -1.0, 1.0) ;
-            rightPower   = Range.clip(drive - turn, -1.0, 1.0) ;
 
             // Tank Mode uses one stick to control each wheel.
             // - This requires no math, but it is hard to drive forward slowly and keep straight.
@@ -119,12 +115,101 @@ public class PremierTeleOp extends LinearOpMode {
             // Send calculated power to wheels
             leftDrive.setPower(leftPower);
             rightDrive.setPower(rightPower);
-            rightHit.setPower();
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
+
+            // Show what button who pressed
+            if (gamepad1.back) {
+                telemetry.addData("debug", "gamepad1.back");
+            }
+            if (gamepad1.ps) {
+                telemetry.addData("debug","gamepad1.ps");
+            }
+            if (gamepad1.a) {
+                telemetry.addData("debug","gamepad1.a");
+            }
+            if (gamepad1.b) {
+                telemetry.addData("debug","gamepad1.b");
+            }
+            if (gamepad1.circle) {
+                telemetry.addData("debug","gamepad1.circle");
+            }
+            if (gamepad1.cross) {
+                telemetry.addData("debug","gamepad1.cross");
+            }
+            if (gamepad1.dpad_down) {
+                telemetry.addData("debug","gamepad1.dpad_down");
+            }
+            if (gamepad1.dpad_left) {
+                telemetry.addData("debug","gamepad1.dpad_left");
+            }
+            if (gamepad1.dpad_right) {
+                telemetry.addData("debug","gamepad1.dpad_right");
+            }
+            if (gamepad1.dpad_up) {
+                telemetry.addData("debug","gamepad1.dpad_up");
+            }
+            if (gamepad1.guide) {
+                telemetry.addData("debug","gamepad1.guide");
+            }
+            if (gamepad1.left_bumper) {
+                telemetry.addData("debug","gamepad1.left_bumper");
+            }
+            if (gamepad1.left_stick_button) {
+                telemetry.addData("debug","gamepad1.left_stick_button");
+            }
+            if (gamepad1.left_trigger_pressed) {
+                telemetry.addData("debug","gamepad1.left_trigger_pressed");
+            }
+            if (gamepad1.right_bumper) {
+                telemetry.addData("debug","gamepad1.right_bumper");
+            }
+            if (gamepad1.options) {
+                telemetry.addData("debug","gamepad1.options");
+            }
+            if (gamepad1.right_stick_button) {
+                telemetry.addData("debug","gamepad1.right_stick_button");
+            }
+            if (gamepad1.right_trigger_pressed) {
+                telemetry.addData("debug","gamepad1.right_trigger_pressed");
+            }
+            if (gamepad1.share) {
+                telemetry.addData("debug","gamepad1.share");
+            }
+            if (gamepad1.square) {
+                telemetry.addData("debug","gamepad1.square");
+            }
+            if (gamepad1.start) {
+                telemetry.addData("debug","gamepad1.start");
+            }
+            if (gamepad1.touchpad) {
+                telemetry.addData("debug","gamepad1.touchpad");
+            }
+            if (gamepad1.touchpad_finger_1) {
+                telemetry.addData("debug","gamepad1.touchpad_finger_1");
+            }
+            if (gamepad1.touchpad_finger_2) {
+                telemetry.addData("debug","gamepad1.touchpad_finger_2");
+            }
+            if (gamepad1.triangle) {
+                telemetry.addData("debug","gamepad1.triangle");
+            }
+            if (gamepad1.x) {
+                telemetry.addData("debug","gamepad1.x");
+            }
+            if (gamepad1.right_bumper) {
+                telemetry.addData("debug","gamepad1.right_bumper");
+            }
+            if (gamepad1.y) {
+                telemetry.addData("debug","gamepad1.y");
+            }
+
             telemetry.update();
+
+
+
         }
     }
 }
