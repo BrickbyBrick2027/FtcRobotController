@@ -59,6 +59,7 @@ public class PremierTeleOp extends LinearOpMode {
     private DcMotor leftDrive = null;
     private DcMotor rightDrive = null;
     private DcMotor rightHit = null;
+    private DcMotor leftStriveBall = null;
 
 
 
@@ -73,13 +74,14 @@ public class PremierTeleOp extends LinearOpMode {
         leftDrive  = hardwareMap.get(DcMotor.class, "motor left");
         rightDrive = hardwareMap.get(DcMotor.class, "motor right");
         rightHit = hardwareMap.get(DcMotor.class, "hit right");
-
+        leftStriveBall = hardwareMap.get(DcMotor.class, "strive ball left");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
         leftDrive.setDirection(DcMotor.Direction.REVERSE);
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
         rightHit.setDirection(DcMotor.Direction.REVERSE);
+        leftStriveBall.setDirection(DcMotor.Direction.FORWARD);
 
 
         // Wait for the game to start (driver presses START)
@@ -101,7 +103,8 @@ public class PremierTeleOp extends LinearOpMode {
             // - This uses basic math to combine motions and is easier to drive straight.
             double drive = -gamepad1.left_stick_y;
             double turn  =  gamepad1.right_stick_x;
-            boolean hit = gamepad1.b;
+            boolean hit = gamepad1.right_trigger_pressed;
+            boolean strive = gamepad1.left_trigger_pressed;
 
             leftPower    = Range.clip(drive + turn, -1.0, 1.0) ;
             rightPower   = Range.clip(drive - turn, -1.0, 1.0);
@@ -115,6 +118,10 @@ public class PremierTeleOp extends LinearOpMode {
             // Send calculated power to wheels
             leftDrive.setPower(leftPower);
             rightDrive.setPower(rightPower);
+            
+            // Check if it's work because it's a boolean value, so if it's true, it will set the power to 1, if it's false, it will set the power to 0
+            rightHit.setPower(hit);
+            leftStriveBall.setPower(strive);
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
